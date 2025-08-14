@@ -1,0 +1,126 @@
+/* ------ TRAIL ------ */
+main {
+    min-height: 120vh;
+    margin-bottom: 5vh;
+}
+
+#contentTrail {
+    width: 100%;
+    min-height: 70vh;
+    margin: 0 auto;
+
+    display: flex;
+
+    color: var(--bw);
+}
+
+/* Esquerda - Logo */
+#contentTrail .cont-left {
+    width: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 4vw;
+}
+
+.cont-left>h1 {
+    margin-bottom: 4vh;
+    color: var(--cPrincipal);
+    font-size: 3rem;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.cont-left>p {
+    text-align: justify;
+    font-size: 1.1rem;
+}
+
+/* Direita - Formulário de Cadastro */
+.cont-right {
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cont-right>h1 {
+    color: var(--cPrincipal);
+}
+
+.cont-right img {
+    width: 100%;
+    border-radius: 4vw;
+    border-top-right-radius: 70vw;
+}
+
+.cont-right span {
+    width: 80%;
+    height: 50vh;
+    background-color: var(--cPrincipal);
+    display: flex;
+    padding: 1vw;
+
+    border-radius: 4vw;
+    border-top-right-radius: 40vw;
+    position: relative;
+}
+
+strong {
+    color: var(--cSecundaria);
+}
+
+/* --- carometro --- */
+#carometro {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 5vh 0;
+    padding: 0 3vw;
+    justify-content: space-evenly;
+}
+
+#carometro>h1 {
+    width: 100%;
+    text-align: center;
+    font-size: 3rem;
+    color: var(--cPrincipal);
+    margin-bottom: 6vh;
+}
+
+.cara {
+    width: calc(90vw/6);
+    padding: 2vw;
+    text-align: center;
+    gap: 3%
+}
+
+.cara>img {
+    width: 100%;
+    border: solid 3px var(--cPrincipal);
+    border-radius: 2vw;
+
+    height: 28vh;
+
+    object-fit: cover;
+}
+
+.cara h1 {
+    width: 100%;
+    font-size: 1.2rem;
+    color: var(--cPrincipal);
+    margin-bottom: 1vh;
+    height: 6vh;
+    text-align: center;
+
+    display: flex;          
+    align-items: center;    
+    justify-content: center;
+}
+
+.cara h2 {
+    font-size: 0.9rem;
+    color: var(--cPrincipal);
+    opacity: 0.80;
+}

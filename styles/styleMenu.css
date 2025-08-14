@@ -1,0 +1,164 @@
+/* --- MENU --- */
+#menu{
+    /* caracteristicas */
+    width: 100%;
+    height: 17vh;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    /* estilo */
+    background-color: var(--corPri);
+
+    border-bottom: solid 3px var(--bw);
+}
+
+/* imagem da logo no menu*/
+#logoHeader{
+    width: 12vw;
+    height: 12vw;
+}
+
+#logoHeader:hover{
+    transform:scale(1.1);
+}
+
+/* itens do menu */
+.menuItem {
+    /* caracteristicas */
+    font-size: 2rem;
+
+    position: relative;
+
+    /* estilo */
+    text-decoration: none;
+    color: var(--wt);
+    font-family: 'LexendDeca', Arial, Helvetica, sans-serif;
+}
+
+/* linha debaixo do menu */
+.menuItem::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    border-radius: 20px;
+    height: 3px;
+    bottom: -5px; /* Ajuste para posicionar a linha abaixo do texto */
+    left: 0;
+    background-color: var(--atomicTangerine);
+    visibility: hidden;
+    transform: scaleX(0);
+    transition: all 0.3s ease-in-out 0s;
+}
+
+.modoEscuro .menuItem::before{
+    background-color: var(--corFundo);
+}
+/* animação da linha debaixo do menu */
+.menuItem:hover::before {
+    visibility: visible;
+    transform: scaleX(1.1);
+}
+.menuItem:hover{
+    /* estilo */
+    color: var(--atomicTangerine);;
+    transform: scale(1.1);
+}
+
+/* configurações */
+#menu > button{
+    /* estilo */
+    border: none;
+    background-color:transparent;
+    cursor: pointer;
+}
+
+/* imagem dos itens do menu menu */
+.imgMenu{
+    /* caracteristicas */
+    width: 2vw;
+    margin: 0vw 1vw;
+    position: absolute;
+    transition: var(--t1);
+    /* estilo */
+    filter: invert(100%) brightness(200%); /* filtro que deixa a imagem branca */
+}
+/* imagem configurações */
+#btnConfig:hover > .imgMenu{
+    transform: rotate(360deg);
+}
+
+/* --- CONFIGURAÇÕES DE ESTILO --- */
+#configs {
+    /* caracteristicas */
+    position: absolute;
+    display: none; /* Esconde o menu de configurações por padrão */
+
+    right: 10px;
+    margin-top: -2px;
+    justify-content: center;
+
+    width: 16vw;
+    height: 14vh;
+    z-index: 999;
+
+    /* estilo */
+    background-color: var(--corPri);
+
+    
+    /* borda */
+    border: solid 3px var(--bw);
+    border-top: none;
+
+    /* border radios */
+    border-bottom-left-radius: 2vw;
+    border-bottom-right-radius: 2vw;
+}
+/* Classe que mostra o menu de configurações */
+.open {
+    display: flex !important;
+}
+
+/* - BOTÃO TEMA - */
+/* Centraliza o botão na tela */
+.toggle-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilos do checkbox (oculto) */
+.toggle-container input[type="checkbox"] {
+    display: none;
+}
+
+ /* Estilos do slider */
+ .slider {
+    width: 50px;
+    height: 25px;
+    background-color: var(--bw);
+    border-radius: 25px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Círculo dentro do slider */
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    background-color: var(--wb);
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+}
+
+
+/* Movimentação do círculo quando o checkbox está marcado */
+input[type="checkbox"]:checked + .slider:before {
+    transform: translateX(25px);
+}

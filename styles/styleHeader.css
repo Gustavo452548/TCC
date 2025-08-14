@@ -1,0 +1,368 @@
+
+/* ----- MENU ------ */
+header{
+    position: relative;
+}
+#menu{
+    /* tamanho */
+    width: 100%;
+    height: 16vh;
+    padding: 1vh 3vw;
+    padding-right: 6vw;
+
+    /* mantem o header no topo */
+    position: fixed;
+    z-index: 1000;
+    
+    /* display */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* style */
+    background-color: var(--cBG);
+    border-bottom: solid 4px var(--cShadow);
+
+    transition: var(--t1);
+}
+
+#menu.open{
+    border-bottom: solid 4px var(--cPrincipal);
+}
+
+#menu .logo:hover{
+    transform: scale(1.2);
+}
+
+/* itens do menu */
+.menuItem{
+    /* resset */
+    text-decoration: none;
+    background-color: transparent;
+    border: none;
+
+    transition: var(--t1);
+
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* style */
+    color: var(--cPrincipal);
+    cursor: pointer;
+
+    /* fonte */
+    font-size: 1.1rem;
+    font-family: 'LexendDeca', Arial, Helvetica, sans-serif;
+}
+
+/* Pseudo-elemento para aumentar a área de hover */
+.menuItem::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: -20px; 
+    right: -20px;
+    bottom: -15px;
+    z-index: -1;
+}
+
+/* linha debaixo do menu */
+.menuItem::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    border-radius: 20px;
+    height: 3px;
+    bottom: -5px; /* Ajuste para posicionar a linha abaixo do texto */
+    left: 0;
+    background-color: var(--cSecundaria);
+    visibility: hidden;
+    transform: scaleX(0);
+    transition: all 0.3s ease-in-out 0s;
+}
+/* animação da linha debaixo do menu */
+.menuItem:hover::before {
+    visibility: visible;
+    transform: scaleX(1.1);
+}
+
+/* efeito do item do menu */
+.menuItem:hover{
+    transform: scale(1.2);
+    color: var(--cSecundaria);
+}
+
+.modoEscuro .menuItem:hover div{
+    filter: brightness(0) saturate(100%) invert(1);
+}
+
+/* imagens dos menuItem */
+.menuItem > div{
+    width: 3vw;
+    height: 3vw;
+    position: absolute;
+    right: 0;
+    margin-right: -4vw;
+    transition: var(--t1);
+}
+/* icones */
+#iCadastrar{
+    background-image: var(--iconCadastrar);
+    background-size: 2.5vw;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#iPesq{
+    background-image: var(--iconPesquisar);
+    background-size: 2.5vw;
+    background-repeat: no-repeat;
+    background-position: center;
+    rotate: 15deg;
+}
+
+#iPerfil{
+    background-image: var(--iconPerfil);
+    background-size: 2.5vw;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#iConfig{
+    background-image: var(--iconConfig);
+    background-size: 2.5vw;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* animação dos icones */
+.menuItem:hover #iCadastrar{
+    --iconCadastrar: url("/trail/imagens/icons/cadastrarLaranja.png");
+}
+
+.menuItem:hover #iPesq{
+    --iconPesquisar: url("/trail/imagens/icons/lupaLaranja.png");
+}
+
+.menuItem:hover #iPerfil{
+    --iconPerfil: url("/trail/imagens/icons/perfilLaranja.png");
+}
+
+.menuItem:hover #iConfig{
+    --iconConfig: url("/trail/imagens/icons/engrenagemLaranja.png");
+    transform: rotate(360deg);
+}
+
+
+
+/* ------ CONFIGURAÇÕES ------ */
+#configuracoes {
+    position: absolute;
+    position: fixed;
+    margin-top: 10vh;
+    right: -25vw; /* Começa fora da tela */
+    z-index: 999;
+    min-height: 30vh;
+    width: 20vw;
+
+    padding: 4vh 2vw;
+    padding-top: 10vh;
+
+    /* style */
+    background-color: var(--cBG);
+    border-bottom-left-radius: 2vw;
+    box-shadow: -2px 9px 12px var(--cShadow);
+
+    /* Transições */
+    opacity: 0; /* Invisível no início */
+    transform: translateX(100%); /* Move para fora da tela */
+    transition: all 0.6s ease; /* Suaviza a animação */
+}
+
+#configuracoes.open {
+    opacity: 1; /* Totalmente visível */
+    transform: translateX(0); /* Move para o local original */
+    right: 0; /* Garante que esteja posicionado corretamente */
+}
+
+/* titulo */
+#configuracoes > h1{
+    text-align: center;
+    font-size: 1.3rem;
+    margin: 4vh 0;
+    color: var(--cPrincipal);
+}
+/* divisões */
+#configuracoes > div{
+    display: flex;
+    justify-content: space-evenly;
+    margin: 2vh 0;
+}
+
+/* - ALTERAR TAMANHO FONTE - */
+#configuracoes button{
+    padding: 0.7vw 0.5vw;
+    background-color: var(--cPrincipal);
+    border: solid 2px var(--cAuxiliar);
+    color: var(--cAuxiliar);
+    border-radius: 2vw;
+    cursor: pointer;
+}
+
+#displayTamanho{
+    display: flex;
+    align-items: center;
+}
+
+/* - BOTÃO TEMA - */
+/* Centraliza o botão na tela */
+.alternarTema {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+/* Estilos do checkbox (oculto) */
+.alternarTema input[type="checkbox"] {
+    display: none;
+}
+
+ /* Estilos do slider */
+ .slider {
+    width: 50px;
+    height: 25px;
+    background-color: var(--bw);
+    border-radius: 25px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Círculo dentro do slider */
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    background-color: var(--wb);
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+}
+
+
+/* Movimentação do círculo quando o checkbox está marcado */
+input[type="checkbox"]:checked + .slider:before {
+    transform: translateX(25px);
+}
+
+/* ---- LIBRAS ----- */
+
+/* ------ MENU CADASTROS e PESQUISA ------- */
+#cadastros, #pesquisar, #detalhes {
+    position: fixed; /* Menu fixo à viewport */
+    display: flex;  /* Ajusta para flexbox por padrão (será controlado por opacity) */
+    flex-direction: column;
+
+    width: 100%;
+    top: -10vh;  /* Inicialmente fora da tela, acima da viewport */
+    height: auto;
+    z-index: 999;
+    padding: 1rem;
+    padding-top: 20vh;
+
+    box-shadow: -2px 9px 12px var(--cShadow);
+    background-color: var(--cBG);
+    border-bottom: solid 4px var(--cPrincipal);
+
+    transition: opacity 0.6s ease, transform 0.3s ease, top 0.6s ease;/* Transições mais específicas */
+    opacity: 0;  /* Invisível inicialmente */
+    transform: translateY(-100%);  /* Move para baixo, fora da tela */
+}   
+
+/* FUNDO */
+#pesquisar::before, #cadastros::before, #detalhes::before{
+    position: absolute;
+    top: 75%;
+    left: 80%;
+    transform: translate(-50%, -50%);
+    
+    font-size: 3.4rem;
+    color: var(--cShadow);
+    opacity: 0.75;
+    white-space: nowrap;
+    pointer-events: none;
+    font-family: 'LexendDeca', Arial, Helvetica, sans-serif;
+}
+
+#pesquisar::before{ content: "PESQUISAR"; }
+#cadastros::before{ content: "CADASTRAR"; }
+#detalhes::before{ content: "INFORMAÇÕES"; }
+
+/* quando o adm for nivel 3, ajusta o menu pesquisar */
+.nivel3 #pesquisar::before{ top: 70%; }
+
+/* Links nos menus */
+#cadastros > a, #pesquisar > a,  #detalhes > a{
+    margin-bottom: 2vh;
+    margin-left: 8vh;
+    width: max-content;
+}
+
+#detalhes{
+    top: -80vh;
+}
+
+/* Classe aberta */
+#cadastros.open, #pesquisar.open, #detalhes.open {
+    opacity: 0.90;  
+    transform: translateY(0); 
+    top: 0; /* Quando aberto, o menu fica no topo */
+}
+
+/* Quando o menu está fechado, ele subirá para fora da tela */
+#cadastros.close, #pesquisar.close #detalhes.close {
+    opacity: 0;
+    transform: translateY(-100%);
+    top: -10vh; /* Vai de volta para o topo da tela */
+}
+
+/* ----- Mensagem ------ */
+#msg{
+    /* position */
+    position: fixed;
+
+    min-height: 10vh;
+    min-width: 102%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    align-items: center;
+
+    transition: opacity 0.8s ease;
+    
+    /* style */
+    opacity: 1;
+    display: flex;
+    z-index: 999;
+    justify-content: center;
+    background-color: var(--cBG);
+    font-size: 1.2rem;
+    color: var(--cPrincipal);
+    border: solid 3px var(--cPrincipal);
+    box-shadow: -2px 2px 2px var(--cShadow);
+}
+/* Mensagem desaparecida */
+#msg.fadeOut {
+    opacity: 0;
+    transform: translate(-50%, 100%);
+    transition: 1s;
+}

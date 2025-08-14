@@ -1,0 +1,40 @@
+
+//----- Email da empresa -----//
+email: trail.hope.tcc1@gmail.com
+senha: grupo2@25
+senha no sistema: 123456
+
+/// niveis de adm (-feito-)
+// adm n1: pode cadastrar e editar seus cadastros
+// adm n2: pode cadastrar e editar qualquer cadastro e pode ver a lista de usuários e excluir contas
+// adm n3: pode fazer tudo que os outros adms podem fazer, pode excluir adms
+
+//tabela logs (-feito-);
+
+PROGRESSO: 80% 
+
+//----Finalizar PHP 2%
+- informações, graficos ***
+
+// --- pessoas ajudadas --- // ***** 2%
+- fazer pagina pessoas ajudadas (css, html, php); ***
+
+// ===== Registros ===== //
+- 10% finais para Finalizar
+- minimo 35 Desaparecidos
+- minimo 35 Indigentes
+- uns 9 usuários no total
+- fazer adms (7 no total) o principal, e um para cada membro do grupo
+
+
+//resposividade **** 7.5%
+- mobile;
+- web grande;
+- web médio (-padrão-); 
+- web pequeno;
+- tablet;
+
+
+--- se vocês quiserem --- não recomendo ---
+//talvez: 
+- colocar o site online; ****** 

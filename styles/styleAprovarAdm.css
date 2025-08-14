@@ -1,0 +1,143 @@
+/* alerta */
+.alerta {
+    width: 100%;
+    height: 6vh;
+    text-align: center;
+    align-content: center;
+
+    color: var(--wb);
+    font-size: 1.3rem;
+
+    background-color: var(--cSecundaria);
+}
+
+/* --- content ---- */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.content {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    padding: 5vh 3vw;
+    gap: 3vh 0;
+
+    text-align: center;
+    border-radius: 1vw;
+    background-color: var(--cPrincipal);
+}
+
+.content>div {
+    display: flex;
+    flex-direction: column;
+    gap: 2.1vh 0;
+    text-align: justify;
+    padding-left: 30%;
+}
+
+/* -- titulo -- */
+.content>h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    color: var(--cAuxiliar);
+}
+
+/* --- paragrafos --- */
+.content p {
+    color: var(--wb);
+    opacity: 0.80;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.content p strong {
+    color: var(--cAuxiliar);
+}
+
+/* --- form --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 6vh 0;
+    justify-content: space-around;
+}
+
+form h1 {
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    color: var(--cAuxiliar);
+}
+
+/* niveis */
+form label {
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    padding-left: 28px; /* espaço para o quadrado */
+}
+
+/* container */
+.niveis {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    gap: 0 3vw;
+}
+
+/* Esconde o radio original */
+input[type="radio"] {
+    display: none;
+}
+
+/* Estilização do quadrado no label */
+.niveis label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid white;
+    border-radius: 4px; 
+    background-color: transparent;
+    transition: background-color 0.3s;
+}
+
+/* Quando selecionado */
+input[type="radio"]:checked + label::before {
+    background-color: var(--cAuxiliar);
+}
+
+
+/* -- botões -- */
+.btns {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+form button {
+    border: none;
+    padding: 2vh 2vw;
+
+    border-radius: 2vw;
+    background-color: var(--cAuxiliar);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: var(--t2);
+}
+
+form button:hover {
+    background-color: white;
+    color: var(--cNigth);
+    transform: scale(1.06);
+}

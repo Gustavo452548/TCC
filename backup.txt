@@ -1,0 +1,52 @@
+
+
+// --- REFAZER O SALVAMENTO DAS IMAGENS --- //
+
+$nomeImagem = $fotos['name'][$i];
+        $tempName = $fotos['tmp_name'][$i];
+        $tamanhoImagem = $fotos['size'][$i];
+
+        // Gera um nome único para cada imagem
+        $novoNome = md5(time() . $tamanhoImagem . $nomeImagem) . ".jpg";
+
+// --- VERIFICAÇÃO DE EMAIL --- //
+   document.addEventListener('DOMContentLoaded', function() {
+            console.log("chegaa aqui");
+            const form = document.getElementById('formCadastro');
+            const emailInput = document.getElementById('emailUser');
+            const erroEmail = document.getElementById('erroEmail');
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault(); // Impede envio imediato
+                console.log("Chegou aqui 2"); // Debug
+
+                const email = emailInput.value;
+
+                try {
+                    const response = await fetch('/trail/servidor/verificaEmail.php', {  // Caminho corrigido
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: 'emailUser=' + encodeURIComponent(email)
+                    });
+                    console.log("Chegou aqui 3"); // Debug
+                    const data = await response.text();
+
+                    if (data.trim() === 'existe') {
+                        erroEmail.textContent = 'Este email já está cadastrado.';
+                    } else {
+                        erroEmail.textContent = '';
+                        this.submit(); // Agora sim, envia o formulário depois da verificação
+                    }
+                } catch (error) {
+                    console.error('Erro na verificação:', error);
+                    erroEmail.textContent = 'Erro ao verificar email.';
+                }
+            });
+        });
+
+// excluir arquivos:
+
+'/trail/excluir/excluir.php?tipo=desap&id={$d['idDesaparecido']}',
+            'excluir',

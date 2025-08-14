@@ -1,0 +1,173 @@
+main {
+    width: 100%;
+    min-height: 130vh;
+    padding-bottom: 5vh;
+    color: var(--bw);
+}
+
+h2 {
+    margin-bottom: 2vh;
+    text-align: center;
+    color: var(--cPrincipal);
+    font-size: 2rem;
+    text-transform: uppercase;
+    word-spacing: 8px;
+}
+
+/* --- filtro --- */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2vw;
+    margin-bottom: 2vh;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 2vw;
+}
+
+form label {
+    display: flex;
+    flex-direction: column;
+    font-size: 1rem;
+    flex: 1 1 20%;
+    min-width: 140px;
+}
+
+/* caso não haja um log */
+main>p {
+    font-size: 2rem;
+    margin: 0 auto;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--cPrincipal);
+    text-decoration: line-through;
+    text-decoration-color: var(--cAuxiliar);
+}
+
+/* inputs do filto */
+form input,
+form select,
+form button {
+    background-color: var(--cBG);
+    color: var(--bw);
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+/* muda a cor do calendario no modo escuro */
+.modoEscuro input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(100%) brightness(200%);
+}
+
+form button {
+    background-color: var(--cPrincipal);
+    color: white;
+    cursor: pointer;
+    width: auto;
+    padding: 0.6rem 1.2rem;
+}
+
+form button[type="button"] {
+    background-color: var(--cSecundaria);
+    color: var(--wb);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+thead {
+    background-color: var(--cPrincipal);
+    color: white;
+}
+
+th,
+td {
+    max-width: calc(100vw/9);
+    padding: 1vh 1vw;
+    border: 1px solid var(--cSecundaria);
+    vertical-align: top;
+    word-break: break-word;
+}
+
+tr:nth-child(even) {
+    background-color: var(--platinum);
+    color: var(--night);
+}
+
+/* antes e depois */
+.truncado {
+    display: inline-block;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    vertical-align: middle;
+    color: var(--cPrincipal);
+}
+
+.truncado,
+.expandido {
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+}
+
+
+.expandido {
+    white-space: normal;
+    word-break: break-word;
+    max-width: none;
+    color: var(--bw);
+}
+
+tr:nth-child(even) .expandido {
+    color: var(--night);
+}
+
+/* Garante alinhamento vertical */
+td {
+    vertical-align: middle;
+}
+
+
+/* --- paginação --- */
+.paginacao {
+    width: 40%;
+    height: 5vh;
+    text-align: center;
+    display: flex;
+    justify-content: space-evenly;
+    margin: 2vh auto;
+    margin-top: 5vh;
+}
+
+.paginacao a,
+.paginacao span {
+    text-decoration: none;
+    color: var(--cPrincipal);
+    margin: 0 0.5vw;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.5vw;
+    border-radius: 0.5vw;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.paginacao a:hover {
+    background-color: var(--cPrincipal);
+    color: var(--wt);
+}
+
+/* Estilo da página atual */
+.paginacao a.ativo {
+    background-color: var(--cPrincipal);
+    color: var(--wt);
+    pointer-events: none;
+    /* opcional: desativa o clique na página atual */
+}

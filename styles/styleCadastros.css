@@ -1,0 +1,369 @@
+main {
+    padding-top: 8vh;
+    min-height: 120vh;
+    max-height: max-content;
+}
+
+/* conteudo direita esquerda * divide a tela no meio * */
+.cont-left {
+    float: left;
+}
+
+.cont-rigth {
+    float: right;
+}
+
+/* define um padrão pra direita e esquerda */
+main>div {
+    width: 50%;
+    min-height: 120vh;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* descrição, parte pintada com a digital */
+main>div>.imagem {
+    background-color: var(--cPrincipal);
+
+    width: 80%;
+    min-height: 80vh;
+    margin: 0 auto;
+    margin-top: 16vh;
+    margin-bottom: 3vh;
+
+    background-image: var(--imgDig);
+    background-position: center;
+    background-size: 100vh;
+    background-repeat: no-repeat;
+
+    border-radius: 20px;
+}
+
+/* -------- CADASTROS DE INDIGENTES E DESAPARECIDOS -------- */
+/* conteiner do cadastro */
+.containerCadastro {
+    padding: 2rem;
+    border-radius: 10px;
+    width: 100%;
+    min-height: 100%;
+    padding: 8vh 0 5vh 0;
+
+    display: flex;
+    align-items: center !important;
+}
+
+/* titulo principal */
+.containerCadastro h2 {
+    text-align: center;
+    color: var(--cPrincipal);
+    font-weight: bolder;
+    font-size: 1.9rem;
+    text-transform: uppercase;
+}
+
+/* formulário */
+.containerCadastro form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0 auto;
+    width: 50vw;
+    padding: 4%;
+    padding-top: 10%;
+    background-color: var(--cBG);
+    border-radius: 3vw;
+}
+
+/* Parte dos cadastros */
+.parte {
+    display: none;
+}
+
+.parte.open {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    min-height: 80%;
+    width: 100%;
+}
+
+/* --- botões --- */
+
+.parte .btnParte {
+    width: 48%;
+    margin-top: 5vh;
+}
+
+.parte>.btns {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+/* divide o formulario entre os dados e as caracteristicas */
+.parte>div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* titulo secundário */
+.parte>div>h1 {
+    width: 100%;
+    text-align: left;
+    opacity: 0.8;
+    font-size: 1.5rem;
+    margin: 3vh auto;
+    color: var(--cPrincipal);
+    text-transform: lowercase;
+}
+
+#inputFoto h1 {
+    font-size: 1rem;
+    color: var(--cPrincipal);
+    letter-spacing: 2px;
+    text-indent: 5px;
+}
+
+.fotoAdm {
+    display: none;
+}
+
+/* Estilo do botão de upload */
+.custom-file-upload {
+    padding: 10px 20px;
+    background-color: var(--wb);
+    color: var(--cPrincipal);
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    box-shadow: -1px 1px 3px var(--cShadow);
+}
+
+/* Efeito de hover no botão */
+.custom-file-upload:hover {
+    background-color: #ff914d;
+}
+
+/* Estilizando o texto do botão */
+.custom-file-upload {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilo para mostrar o nome do arquivo depois de selecionado */
+.custom-file-upload:after {
+    content: '';
+    font-size: 0.9rem;
+    margin-left: 10px;
+    color: #333;
+}
+
+/* informações importantes: */
+.import {
+    color: red;
+}
+
+.modoEscuro .import {
+    color: rgb(111, 111, 213);
+}
+
+/* cada label individual dos dados */
+.dados>div {
+    width: 49%;
+    min-height: 10vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dados .endereco {
+    width: 33% !important;
+}
+
+.modoEscuro .dados input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(100%) brightness(200%);
+}
+
+/* --- caracteristicas --- */
+.caracteristicas {
+    justify-content: start !important;
+}
+
+.caracteristicas>div {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 32%;
+    margin: 2vh 0.2%;
+}
+
+.radios>div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+    width: 100%;
+}
+
+.radios>label {
+    color: var(--cPrincipal) !important;
+    font-size: 1.4rem;
+}
+
+.radios div>label,
+.radios div>input {
+    width: 50%;
+    margin: 1vh 0vw;
+    font-size: 1rem;
+    text-transform: lowercase;
+    font-weight: normal;
+
+    color: gray !important;
+}
+
+.radios input[type="radio"] {
+    width: 1vw;
+    height: auto;
+    margin: 1vh 2vw !important;
+    accent-color: var(--cPrincipal);
+}
+
+#altura {
+    color: var(--cPrincipal) !important;
+    font-size: 1rem !important;
+    margin-bottom: 2vh;
+}
+
+#caracUnicas {
+    width: 100% !important;
+    color: var(--cPrincipal) !important;
+    padding: 2vw;
+    margin: -2vh 0;
+}
+
+/* --- parte de baixo das caracteristicas */
+/* --- caracteristicas gerais do formulario --- */
+.containerCadastro label {
+    font-size: 1rem;
+    color: var(--cPrincipal);
+    font-weight: bold;
+
+    display: flex;
+    letter-spacing: 2px;
+    text-indent: 5px;
+}
+
+.containerCadastro input,
+.containerCadastro textarea,
+.containerCadastro select {
+    width: 100%;
+    padding: 0.6rem;
+    /* border: 1px solid var(--cShadow); */
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: var(--cBG);
+    color: var(--bw);
+}
+
+.containerCadastro input:focus,
+.containerCadastro textarea:focus {
+    outline: none;
+    border-color: var(--cPrincipal);
+    box-shadow: 0 0 5px var(--cShadow);
+}
+
+.containerCadastro button {
+    background-color: var(--cPrincipal);
+    color: var(--cBG);
+    border: none;
+    cursor: pointer;
+    padding: 0.6rem;
+    border-radius: 2vw;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.containerCadastro button:hover {
+    background-color: var(--cSecundaria);
+    color: var(--wb);
+}
+
+.containerCadastro textarea {
+    resize: none;
+}
+
+/* Parte imagem do cadastrado/indigente */
+#imgContent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4vh 0;
+}
+
+.img {
+    display: flex;
+    justify-content: center;
+    width: 100% !important;
+    background-color: var(--cPrincipal);
+    border-radius: 2vw;
+    padding: 5vh 0;
+}
+
+#previewImagem {
+    width: 25vw;
+    height: 65vh;
+    object-fit: cover;
+    border: solid 4px var(--cAuxiliar);
+    border-radius: 1vw;
+}
+
+/* --- input de escolher arquivo */
+.custom-file-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--cAuxiliar);
+    border: solid 3px var(--cPrincipal);
+    color: white !important;
+    cursor: pointer;
+    border-radius: 5px;
+    font-family: sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.inputImagem {
+    display: none;
+}
+
+/* --- registrar Caso */
+#registrarCaso label{
+    text-indent: 0;
+    margin-bottom: 1vh;
+} 
+
+#registrarCaso div{
+    margin: 3vh 0;
+}
+
+#registrarCaso input, #registrarCaso select{
+    color: var(--cPrincipal);
+    opacity: 0.80;
+}
+/* button */
+.registrar{
+    width: 50%;
+    margin: -7vh auto !important;
+}
+.registrar > button{
+    width: 100% !important;
+}
+/* strong aparência */
+strong{
+    color: var(--cPrincipal);
+    opacity: 0.80;
+}

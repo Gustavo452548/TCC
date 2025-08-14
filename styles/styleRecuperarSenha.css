@@ -1,0 +1,70 @@
+main{
+    display: flex;
+    justify-content: center;
+    
+    padding-top: 24vh;
+}
+
+/* formulário */
+form{
+    width: 40vw;
+    min-height: 60vh;
+    max-height: 70vh;
+    padding: 2vw;
+    gap: 3vh 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    border: solid 4px var(--cPrincipal);
+    border-radius: 2vw;
+}
+form h1{
+    color: var(--cPrincipal);
+    font-size: 2.6rem;
+    text-transform: uppercase;
+}
+
+form p{
+    color: var(--cSecundaria);
+}
+
+form .logo{
+    transform: scale(1.8);
+}
+/* botão de envio */
+form button{
+    background-color: var(--cPrincipal);
+    width: 30%;
+    color: white;
+    padding: 1vw;
+
+    font-size: 1.8rem;
+
+    border: none;
+    border-radius: 2vw;
+    cursor: pointer;
+}
+
+/* Inputs */
+.input{
+    transform: scale(1.3);
+    margin: 2vh 0;
+    display: flex;
+    align-items: center;
+}
+
+.input input{
+    border: solid 2px var(--cPrincipal);
+    border-radius: 0.5vw;
+    padding: 0.3vw;
+    margin-left: 1vw;
+}
+
+.input label{
+    color: var(--cPrincipal);
+
+}

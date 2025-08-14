@@ -1,0 +1,215 @@
+main {
+    padding-top: 16vh;
+    min-height: 115vh;
+}
+
+/* Conta do Admnistrador */
+/* parte esquerda */
+.content-left {
+    float: left;
+    width: 50%;
+    padding: 2vw;
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+main > div > h1 {
+    color: var(--cPrincipal);
+    align-self: center;
+    margin: 4vh auto;
+}
+
+/* Alerta */
+
+/* informações ADM */
+
+#infoAdm {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#infoAdm div {
+    width: 48%;
+    margin: 2vh 1%;
+}
+
+#infoAdm h1 {
+    font-size: 1.5rem;
+    color: var(--cPrincipal);
+}
+
+#infoAdm p {
+    font-size: 1.2rem;
+    color: var(--bw);
+}
+
+#infoAdm strong {
+    color: var(--cPrincipal);
+}
+
+/* botões de sair e editar */
+#btns {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 3vh;
+}
+
+#btns a {
+    width: 20%;
+    text-align: center;
+    text-decoration: none;
+    padding: 2vh 4vh;
+    font-size: 1rem;
+
+    color: white;
+    background-color: var(--cPrincipal);
+    border-radius: 2vw;
+
+    transition: var(--t1);
+}
+
+#btns a:hover {
+    background-color: var(--cSecundaria);
+    color: var(--wb);
+}
+
+/* alerta */
+#alerta {
+    width: 100%;
+    height: 6vh;
+    text-align: center;
+    align-content: center;
+
+    color: var(--wb);
+    font-size: 1.1rem;
+
+    background-color: var(--cSecundaria);
+}
+
+/* --- Cadastros feitos pelo ADM --- */
+/* parte direita */
+.content-rigth {
+    float: right;
+    width: 50%;
+    min-height: 80vh;
+    padding-top: 5vh;
+}
+
+.content-rigth > h1{
+    text-align: center;
+}
+
+.content {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.cadastros {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: nowrap;
+}
+
+.cadastros::before,
+.cadastros::after {
+    content: "";
+    flex: 0 0 1rem; /* espaçamento nas pontas */
+}
+
+/* --- scrollbar */
+.content::-webkit-scrollbar {
+    height: 8px;
+    /* altura da barra horizontal */
+}
+
+.content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    /* cor do fundo da trilha */
+    border-radius: 10px;
+}
+
+.content::-webkit-scrollbar-thumb {
+    /* cor do "botão" de rolagem */
+    background: #555;
+    border-radius: 10px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+    background: var(--cPrincipal);
+    /* cor ao passar o mouse */
+}
+
+/* -- cards -- */
+.card {
+    width: 20vw;
+    min-height: 60vh;
+    margin: 0;
+    margin-bottom: 2vh;
+    flex-shrink: 0;
+
+    overflow: hidden;
+    align-content: center;
+
+    box-shadow: 2px 4px 8px var(--cShadow);
+    border-radius: 1vw;
+    text-align: center;
+}
+
+.card a {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 5px 0;
+    padding: 2%;
+    /* resset do link */
+    color: var(--bw);
+    text-decoration: none;
+}
+
+/* nome do pesquisado */
+.card h1 {
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* imagem do pesquisado*/
+.card img {
+    width: 60%;
+    height: 32vh;
+
+    object-fit: cover;
+
+    border: solid 3px var(--cPrincipal);
+    border-radius: 1vw;
+}
+
+/* Opcs de editar e excluir */
+.card div {
+    display: flex;
+    justify-content: space-evenly;
+    margin-bottom: 1vh;
+}
+
+.card div a {
+
+    width: 30%;
+
+    border-radius: 2vw;
+
+    background-color: var(--cPrincipal);
+    color: var(--wt);
+    transition: var(--t1);
+}
+
+.card div a:hover {
+    background-color: var(--cSecundaria);
+    color: var(--wb);
+}
+

@@ -1,0 +1,204 @@
+/* RESSET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'LexendDeca', arial;
+}
+
+/* ----- ROOT ----- */
+:root {
+    /* cores */
+    --berkeleyBlue: #032c64;
+    --atomicTangerine: #ff914d;
+    --wt: #ffffff;
+    --platinum: #d9d9d9;
+    --night: #0f1011;
+    --bgDark: #202124;
+
+    --bw: black;
+    --wb: white;
+
+    /* tempo transições */
+    --t1: 0.8s;
+    --t2: 0.4s;
+
+    /* imagens */
+    --iconCadastrar: url("/trail/imagens/icons/cadastrar.png");
+    --iconPesquisar: url("/trail/imagens/icons/lupaPesquisar.png");
+    --iconPerfil: url("/trail/imagens/icons/perfilAzul.png");
+    --iconConfig: url("/trail/imagens/icons/engrenagemConfig.png");
+}
+
+/* --- FONTES --- */
+@font-face {
+    font-family: 'LexendDeca';
+    src: url('fontes/LexendDeca-VariableFont_wght.ttf');
+    font-weight: normal;
+}
+
+/* ------- TEMA CLARO E ESCURO ------ */
+/* tema claro */
+.modoClaro {
+    /* variáveis de cores */
+    --cBG: var(--wt);
+    --cPrincipal: var(--berkeleyBlue);
+    --cSecundaria: var(--atomicTangerine);
+    --cAuxiliar: var(--atomicTangerine);
+    --cFooter: var(--berkeleyBlue);
+
+    --bw: var(--night);
+    --wb: white;
+
+    --cShadow: rgba(3, 3, 3, 0.301);
+
+    /* imagens */
+    --imgLogo: url("/trail/imagens/logos/trailLogoAzul.png");
+    --iconCadastrar: url("/trail/imagens/icons/cadastrar.png");
+    --iconPesquisar: url("/trail/imagens/icons/lupaPesquisar.png");
+    --iconPerfil: url("/trail/imagens/icons/perfilAzul.png");
+    --iconConfig: url("/trail/imagens/icons/engrenagemConfig.png");
+    --imgMao: url("/trail/imagens/icons/maoAzul.png");
+    --imgDig: url("/trail/imagens/icons/digitalL.png");
+
+    --imgLogoI: url("/trail/imagens/logos/trailLogoLaranja.png");
+    --imgMaoI: url("/trail/imagens/icons/maoL.png");
+}
+
+/* Tema escuro */
+.modoEscuro {
+    /* variáveis de cores */
+    --cBG: var(--bgDark);
+    --cPrincipal: var(--atomicTangerine);
+    --cSecundaria: var(--wt);
+    --cAuxiliar: var(--berkeleyBlue);
+    --cFooter: var(--bgDark);
+
+    --bw: white;
+    --wb: var(--night);
+
+    --cShadow: rgba(225, 180, 141, 0.301);
+
+    /* imagens */
+    --imgLogo: url("/trail/imagens/logos/trailLogoLaranja.png");
+    --iconCadastrar: url("/trail/imagens/icons/cadastrarLaranja.png");
+    --iconPesquisar: url("/trail/imagens/icons/lupaLaranja.png");
+    --iconPerfil: url("/trail/imagens/icons/perfilLaranja.png");
+    --iconConfig: url("/trail/imagens/icons/engrenagemLaranja.png");
+    --imgMao: url("/trail/imagens/icons/maoL.png");
+    --imgDig: url("/trail/imagens/icons/digitalA.png");
+
+    --imgLogoI: url("/trail/imagens/logos/LogoABranco.png");
+    --imgMaoI: url("/trail/imagens/icons/maoAzul.png");
+}
+
+
+
+/* ----- BODY ----- */
+body {
+    background-color: var(--cBG);
+}
+
+body.fixo {
+    overflow: hidden;
+}
+
+/* ----- CONTEÚDO ----- */
+main {
+    padding-top: 24vh;
+    min-height: calc(100vh + 10vh);
+
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.desfoque {
+    filter: blur(10px) !important;
+    pointer-events: none;
+}
+
+/* ---- LOGO ---- */
+.logo {
+    width: 20vh;
+    height: 20vh;
+
+    transition: var(--t1);
+
+    background-image: var(--imgLogo);
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* ----- Confirm Personalizado ------ */
+#confirmBox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.confirm-content {
+    min-height: 50vh;
+    width: 40%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background-color: var(--cBG);
+    border-radius: 2vw;
+    border: solid 3px var(--cPrincipal);
+
+    font-weight: bold;
+    color: var(--cPrincipal);
+    font-size: 1.1rem;
+    gap: 1vh;
+
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.confirm-content>div {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.confirm-content p {
+    margin-top: -5vh;
+    margin-bottom: 3vh;
+    padding: 1vw;
+}
+
+.confirm-content button {
+    background-color: var(--cPrincipal);
+    padding: 2vh 2vw;
+    color: white;
+    border: none;
+    border-radius: 2vw;
+    font-size: 0.9rem;
+
+    transition: var(--t1);
+    cursor: pointer;
+}
+
+.confirm-content button:hover {
+    background-color: var(--cSecundaria);
+    color: var(--wb);
+}
+
+.confirm-content .logo {
+    padding: -20vh;
+    width: 25vh;
+    height: 25vh;
+
+}

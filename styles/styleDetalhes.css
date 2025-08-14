@@ -1,0 +1,81 @@
+main{
+    min-height: 125vh;
+    margin-bottom: 5vh;
+}
+/* lados */
+.content-left{
+    float: left;
+    width: 48%;
+    display: flex;
+}
+
+.content-rigth{
+    width: 52%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+/* imagem */
+.imagem{
+    overflow: hidden;
+    width: 100%;
+    padding: 2vw;
+    max-height: 80vh;
+    display: flex;
+    justify-content: center;
+}
+
+.imagem > img{
+    object-fit: cover;
+    width: 80%;
+    height: 75vh;
+    border-radius: 2vw;
+    border: solid 4px var(--cPrincipal);
+}
+
+/* Titulo */
+.content-rigth > h1{
+    width: 100%;
+    text-align: center;
+    color: var(--cPrincipal);
+    font-size: 3rem;
+    text-transform: uppercase;
+}
+.content-rigth > h2{
+    width: 100%;
+    text-align: center;
+    color: var(--cPrincipal);
+    font-size: 2rem;
+}
+/* informações */
+.content-rigth > div{
+    margin-top: 5vh;
+    width: 33%;
+    padding: 1%;
+}
+
+.content-rigth > div h1{
+    color: var(--cPrincipal);
+    opacity: 0.60;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+
+.content-rigth p{
+    color: var(--cPrincipal);
+    font-size: 1.2rem;
+}
+
+.carUnicas{
+    width: 100% !important;
+    padding: 1vh 10vw !important;
+    margin: 3vh auto;
+}
+
+/* adm */
+
+.adm{
+    margin-top: 5vh;
+    margin-left: auto;
+}
